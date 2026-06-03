@@ -1,0 +1,31 @@
+POLITICAS DE USO DE TECNOLOGIA — CFT VALPARAISO
+Version 3.2 — Enero 2026
+
+1. USO ACEPTABLE
+   Los recursos de TI son exclusivos para uso laboral.
+   Queda prohibido instalar software no autorizado en equipos de la empresa.
+   El acceso a redes sociales esta restringido en horario laboral.
+
+2. GESTION DE CONTRASENAS
+   - Minimo 8 caracteres con mayusculas, numeros y simbolos.
+   - Cambio obligatorio cada 90 dias.
+   - No compartir contrasenas bajo ninguna circunstancia.
+   - No reutilizar las ultimas 5 contrasenas.
+
+3. INCIDENTES DE SEGURIDAD
+   Reportar inmediatamente al interno 234 o a seguridad@cftvalparaiso.cl.
+   No intentar resolver incidentes de seguridad de forma independiente.
+   Preservar evidencias: no apagar equipos comprometidos.
+
+4. CLASIFICACION DE INFORMACION
+   PUBLICO      — Puede compartirse sin restricciones externas.
+   INTERNO      — Solo personal de la empresa.
+   CONFIDENCIAL — Requiere autorizacion explicita del responsable.
+   RESTRINGIDO  — Gerencia y personal con autorizacion especial.
+
+5. ACCESO REMOTO
+   Solo mediante VPN corporativa autorizada.
+   Prohibido usar redes Wi-Fi publicas sin VPN activa.
+
+Responsable de la politica: Sebastian Fuentes Soto — sfuentes@cftvalparaiso.cl
+Aprobado por: Rodrigo Munoz Perez — Gerente General

@@ -1,0 +1,14 @@
+FLAG{F3_FTP_P1V0T_CR3D_CFT2026}
+
+[!] HALLAZGO — Credenciales por defecto + protocolo sin cifrado (FTP)
+    Servicio    : FTP vsftpd (10.50.20.30:21)
+    Severidad   : Alta
+    Acceso      : Solo alcanzable via pivoting a traves de DVWA comprometido
+    Credenciales: msfadmin / msfadmin  (credenciales por defecto sin cambiar)
+    Protocolo   : FTP transmite usuario y password en TEXTO PLANO
+                  (capturable con Wireshark / tcpdump en la misma red)
+    Recomendacion:
+      - Deshabilitar FTP completamente
+      - Migrar a SFTP (SSH File Transfer Protocol, puerto 22)
+      - Si se mantiene FTP: usar FTPS (FTP sobre TLS)
+      - Cambiar credenciales por defecto inmediatamente tras instalar

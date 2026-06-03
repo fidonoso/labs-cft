@@ -1,0 +1,21 @@
+============================================================
+  BIENVENIDO AL SERVIDOR DE ARCHIVOS — CFT VALPARAISO
+============================================================
+
+Este servidor contiene los recursos compartidos de la empresa.
+El acceso a esta carpeta es publico para todos los empleados.
+
+SOPORTE TECNICO
+  Email   : soporte@cftvalparaiso.cl
+  Interno : 120 (Departamento TI)
+  Horario : Lunes a Viernes 08:30 — 17:30
+
+USO RESPONSABLE
+  - No almacenar archivos personales en carpetas corporativas.
+  - Reportar archivos sospechosos al area de TI (interno 120).
+  - Los archivos en esta carpeta SON de acceso publico interno.
+  - Para documentos confidenciales usar la carpeta restringida.
+
+Administrador TI: Sebastian Fuentes Soto
+Ultima actualizacion: Mayo 2026
+============================================================

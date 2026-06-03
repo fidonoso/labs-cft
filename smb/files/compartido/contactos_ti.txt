@@ -1,0 +1,22 @@
+CONTACTOS AREA DE TECNOLOGIA — CFT VALPARAISO
+
+Soporte general : soporte@cftvalparaiso.cl  |  interno 120
+Emergencias TI  : +56 32 234 5600 ext. 120
+
+EQUIPO TI
+  Sebastian Fuentes Soto  — Administrador
+    sfuentes@cftvalparaiso.cl | interno 120
+  Felipe Herrera Ramos    — Analista de Sistemas
+    fherrera@cftvalparaiso.cl | interno 122
+  Carlos Ibanez Castro    — Soporte tecnico
+    cibanez@cftvalparaiso.cl  | interno 121
+
+SISTEMAS INTERNOS (solo personal TI)
+  Panel web          : http://10.50.10.10/admin
+  Base de datos      : 10.50.20.20  (solicitar credenciales a TI)
+  Servidor archivos  : \\empresa-smb-archivos\compartido
+  Servidor FTP leg.  : ftp://10.50.20.30  (en proceso de deprecacion)
+
+PROCEDIMIENTOS
+  Incidente seguridad : interno 234 — seguridad@cftvalparaiso.cl
+  Caida de servidor   : protocolo en esta misma carpeta

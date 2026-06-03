@@ -1,0 +1,15 @@
+REGISTRO DE CONTRATOS ACTIVOS — 2025/2026
+CLASIFICACION: CONFIDENCIAL
+
+ID      PROVEEDOR                       MONTO ANUAL    VENCIMIENTO    RESPONSABLE
+C-001   DataCenter CloudChi SpA          $4.800.000    30-09-2026     sfuentes
+C-002   Sophos Firewall License           $1.200.000    31-12-2026     sfuentes
+C-003   Microsoft 365 Business             $960.000    30-06-2026     sfuentes
+C-004   Empresa de Aseo y Limpieza       $2.400.000    31-03-2027     vpizarro
+C-005   Impresoras y Toneres S.A.          $600.000    28-02-2027     cibanez
+
+CONTRATOS VENCIDOS — RENOVACION PENDIENTE:
+C-006   Antivirus Corporativo              $480.000    31-01-2026  [VENCIDO - URGENTE]
+
+Contacto legal: legal@cftvalparaiso.cl
+Aprobacion de contratos: Rodrigo Munoz (Gerencia) + Claudia Vega (Finanzas)

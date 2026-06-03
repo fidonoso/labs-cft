@@ -1,0 +1,22 @@
+NOMINA CONFIDENCIAL — CFT VALPARAISO
+Periodo: Mayo 2026
+CLASIFICACION: CONFIDENCIAL — Solo RRHH y Gerencia
+
+RUT              NOMBRE                     CARGO                    BRUTO       AFP       SALUD    LIQUIDO
+12.345.678-9     Rodrigo Munoz Perez        Gerente General          $1.250.000  $137.500  $100.000 $987.500
+13.456.789-0     Claudia Vega Rojas         Jefa de Finanzas           $980.000  $107.800   $78.400 $774.200
+14.567.890-1     Sebastian Fuentes Soto     Administrador TI           $750.000   $82.500   $60.000 $592.500
+15.678.901-2     Patricia Lagos Morales     Analista RRHH              $580.000   $63.800   $46.400 $458.200
+16.789.012-3     Carlos Ibanez Castro       Tecnico de Soporte         $480.000   $52.800   $38.400 $379.200
+17.890.123-4     Maria Contreras Diaz       Contadora                  $620.000   $68.200   $49.600 $489.800
+18.901.234-5     Jorge Alvarado Nunez       Guardia de Seguridad       $420.000   $46.200   $33.600 $331.800
+19.012.345-6     Valentina Pizarro Flores   Secretaria Ejecutiva       $510.000   $56.100   $40.800 $402.900
+20.123.456-7     Felipe Herrera Ramos       Analista de Sistemas       $680.000   $74.800   $54.400 $537.200
+21.234.567-8     Lorena Sandoval Torres     Jefa de RRHH               $890.000   $97.900   $71.200 $703.100
+
+Elaborado por : Patricia Lagos Morales
+Revisado por  : Lorena Sandoval Torres
+Fecha         : 31-05-2026
+
+ESTE DOCUMENTO CONTIENE INFORMACION SENSIBLE.
+DISTRIBUCION NO AUTORIZADA CONSTITUYE FALTA GRAVE.

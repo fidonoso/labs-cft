@@ -1,0 +1,9 @@
+REPORTE OPERACIONAL MENSUAL — MAYO 2026
+Servidor FTP Legacy — Uso interno
+
+Archivos transferidos este mes : 47
+Usuarios activos               : 1 (msfadmin)
+Espacio utilizado              : 128 MB / 500 MB
+
+NOTA: Este servidor FTP esta marcado para deprecacion en Q3 2026.
+Contactar a sfuentes@cftvalparaiso.cl para coordinar migracion a SFTP.

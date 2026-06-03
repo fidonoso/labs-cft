@@ -1,0 +1,16 @@
+FLAG{F5_SMB_C0NF1D_CR3D_CFT2026}
+
+[!] HALLAZGO CRITICO — Credenciales debiles + datos sensibles en SMB
+    Servicio    : SMB Samba (10.50.20.50:445) — share "confidencial"
+    Severidad   : Alta
+    Credenciales: empleado / empleado123  (crackeadas con Hydra + rockyou.txt)
+    Datos expuestos:
+      - nomina_2025.txt : salarios y RUTs de toda la empresa
+      - accesos_sistemas.txt : credenciales en texto plano de DB, FTP, SSH, VPN
+      - contratos_2025.txt : informacion financiera con proveedores
+    Recomendacion:
+      - Contrasena compleja (minimo 12 caracteres)
+      - Cifrado en reposo para datos confidenciales
+      - Autenticacion multifactor (MFA) para acceso a shares criticos
+      - Nunca almacenar credenciales en archivos de texto plano
+      - Auditar accesos periodicamente con logs de Samba

@@ -1,0 +1,40 @@
+ACCESOS SISTEMAS INTERNOS — SOLO PERSONAL TI
+CLASIFICACION: CONFIDENCIAL — NO DISTRIBUIR
+Ultima actualizacion: Sebastian Fuentes — 15/04/2026
+
+=== BASE DE DATOS PRINCIPAL ===
+Servidor  : 10.50.20.20 (MySQL 5.7)
+Usuario   : root
+Password  : root_compromised_pass
+DB nombre : cft_valparaiso
+NOTA: Cambio de password pendiente desde Q3 2024 (!!!)
+
+=== SERVIDOR FTP LEGACY ===
+Servidor  : 10.50.20.30
+Usuario   : msfadmin
+Password  : msfadmin
+NOTA: DEPRECADO — Migrar a SFTP antes de Q3 2026
+
+=== VPN CORPORATIVA ===
+Servidor  : vpn.cftvalparaiso.cl
+PSK       : cft2024secret
+NOTA: Renovar certificado en agosto 2026
+
+=== PANEL DE ADMINISTRACION WEB ===
+URL       : http://10.50.10.10
+Usuario   : admin
+Password  : password
+NOTA: Sistema legacy — en proceso de reemplazo
+
+=== SSH ADMINISTRACION ===
+Servidor  : 10.50.20.40
+Usuario   : admin
+Password  : admin123
+Usuario   : root
+Password  : toor
+NOTA: Deshabilitar acceso root directo — pendiente desde enero
+
+=== IMPORTANTE ===
+Este archivo NO debe almacenarse en la red compartida.
+Moverlo a la carpeta restringida de TI lo antes posible.
+— sfuentes

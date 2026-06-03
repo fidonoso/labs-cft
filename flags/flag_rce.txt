@@ -1,0 +1,15 @@
+FLAG{F2_RCE_W3BSHELL_CFT2026}
+
+[!] HALLAZGO CRITICO — Remote Code Execution via File Upload
+    Servicio    : HTTP DVWA — modulo File Upload (10.50.10.10:80)
+    Severidad   : CRITICA
+    Metodo      : Carga de webshell PHP sin validacion de tipo de archivo
+    Impacto     : Ejecucion de comandos como www-data en el servidor comprometido
+    Pivote      : Este servidor tiene IP dual:
+                    - 10.50.10.10 (red DMZ    — visible desde Kali)
+                    - 10.50.20.10 (red interna — puerta de entrada a servicios corporativos)
+    Recomendacion:
+      - Validar tipo MIME del archivo en backend (no solo la extension)
+      - Deshabilitar ejecucion PHP en el directorio uploads/
+      - Renombrar archivos subidos a nombres aleatorios sin extension ejecutable
+      - Implementar WAF con reglas para file upload

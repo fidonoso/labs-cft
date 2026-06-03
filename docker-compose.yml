@@ -1,0 +1,120 @@
+
+
+services:
+
+  # ==========================================
+  # DEPARTAMENTO 1: SERVICIOS PÚBLICOS (DMZ)
+  # ==========================================
+
+  # Servidor Web - Dual-homed (DMZ + Corporativa)
+  # Es el PUNTO DE PIVOTE: tiene una pata en cada red
+  servidor-web:
+    image: vulnerables/web-dvwa
+    container_name: empresa-web-publica
+    ports:
+      - "8080:80"
+    volumes:
+      # flag_enum.txt: descubrible con gobuster (fase reconocimiento)
+      - ./flags/flag_enum.txt:/var/www/html/flag_enum.txt:ro
+      # flag_rce.txt: fuera del webroot, solo accesible via RCE (webshell)
+      - ./flags/flag_rce.txt:/flag_rce.txt:ro
+    networks:
+      red-dmz:
+        ipv4_address: 10.50.10.10
+      red-corporativa:
+        ipv4_address: 10.50.20.10
+    restart: always
+
+  # ==========================================
+  # DEPARTAMENTO 2: RED INTERNA CORPORATIVA
+  # ==========================================
+
+  # Base de Datos Finanzas / RRHH
+  base-datos:
+    image: mysql:5.7
+    container_name: empresa-db-interna
+    environment:
+      MYSQL_ROOT_PASSWORD: root_compromised_pass
+      MYSQL_DATABASE: cft_valparaiso
+    volumes:
+      # init.sql se ejecuta automáticamente al crear la DB por primera vez
+      - ./mysql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      red-corporativa:
+        ipv4_address: 10.50.20.20
+    restart: always
+
+  # Servidor FTP Legacy (credenciales por defecto)
+  servidor-ftp:
+    image: fauria/vsftpd
+    container_name: empresa-ftp-legado
+    environment:
+      - FTP_USER=msfadmin
+      - FTP_PASS=msfadmin
+    volumes:
+      # Directorio home del usuario FTP con flag y archivos de ejemplo
+      - ./ftp_data:/home/vsftpd
+    networks:
+      red-corporativa:
+        ipv4_address: 10.50.20.30
+    restart: always
+
+  # Servidor SSH con credenciales débiles
+  servidor-ssh:
+    build:
+      context: ssh/
+      dockerfile: Dockerfile
+    container_name: empresa-ssh-admin
+    networks:
+      red-corporativa:
+        ipv4_address: 10.50.20.40
+    restart: always
+
+  # Servidor SMB con recursos compartidos mal configurados
+  servidor-smb:
+    build:
+      context: smb/
+      dockerfile: Dockerfile
+    container_name: empresa-smb-archivos
+    networks:
+      red-corporativa:
+        ipv4_address: 10.50.20.50
+    restart: always
+
+  # ==========================================
+  # CONTENEDOR DE AUDITORÍA: KALI LINUX
+  # ==========================================
+  # IMPORTANTE: Solo tiene acceso a la DMZ (10.50.10.0/24)
+  # Para alcanzar red-corporativa (10.50.20.0/24) hay que
+  # pivotar a través de servidor-web (10.50.10.10 / 10.50.20.10)
+  kali-auditor:
+    build:
+      context: kali/
+      dockerfile: Dockerfile
+    container_name: kali-auditor
+    tty: true
+    stdin_open: true
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    volumes:
+      # Carpeta compartida bidireccional: archivos creados en Kali
+      # aparecen automáticamente en el host Windows y viceversa.
+      # Kali  → /root/auditoria/workspace/
+      # Host  → 01-junio\workspace\
+      - ./workspace:/root/auditoria/workspace
+    networks:
+      red-dmz:
+        ipv4_address: 10.50.10.99
+
+networks:
+  red-dmz:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.50.10.0/24
+  red-corporativa:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.50.20.0/24

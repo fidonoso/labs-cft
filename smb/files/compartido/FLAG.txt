@@ -1,0 +1,14 @@
+FLAG{F5_SMB_PUB_AN0N1M0_CFT2026}
+
+[!] HALLAZGO — Acceso anonimo habilitado en share SMB (compartido)
+    Servicio    : SMB Samba (10.50.20.50:445)
+    Severidad   : Media
+    Acceso      : Sin autenticacion (guest ok = yes)
+    Datos expuestos: organigrama con emails/internos, contactos TI,
+                     politicas internas, IPs de servidores internos
+    Detalle     : La enumeracion de empleados facilita ataques de
+                  spear phishing y fuerza bruta dirigida.
+    Recomendacion:
+      - Deshabilitar acceso de invitado: "map to guest = Never"
+      - Exigir autenticacion para TODOS los shares
+      - Aplicar principio de minimo privilegio por departamento

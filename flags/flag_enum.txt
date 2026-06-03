@@ -1,0 +1,11 @@
+FLAG{F1_ENUM_G0BUST3R_CFT2026}
+
+[!] HALLAZGO — Archivo accesible sin autenticacion (Reconocimiento)
+    Servicio    : HTTP Apache / DVWA (10.50.10.10:80)
+    Herramienta : gobuster / dirb
+    Severidad   : Baja
+    Detalle     : Archivo expuesto en el webroot sin restriccion de acceso.
+                  Un atacante puede descubrir rutas sensibles mediante fuzzing.
+    Evidencia   : http://10.50.10.10/flag_enum.txt
+    Recomendacion: Revisar permisos, eliminar archivos innecesarios del webroot
+                   y configurar reglas de acceso en Apache (.htaccess o VirtualHost).
