@@ -166,7 +166,7 @@
             <div class="flex h-full w-full items-center justify-between px-6 relative z-20">
 
                 <!-- Kali -->
-                <div id="node-kali" class="node flex flex-col items-center w-24">
+                <div id="node-kali" class="node group cursor-help flex flex-col items-center w-24">
                     <div class="w-14 h-14 rounded-lg bg-gray-900 border-2 neon-border-green flex items-center justify-center relative">
                         <i data-lucide="skull" class="text-green-400 w-7 h-7"></i>
                         <div class="radar-pulse"></div>
@@ -175,10 +175,20 @@
                         <p class="font-bold text-xs text-white">Kali Auditor</p>
                         <p class="text-[9px] text-green-500">10.50.10.99</p>
                     </div>
+
+                    <!-- Tooltip -->
+                    <div class="absolute top-full left-0 mt-2 w-56 bg-black/95 border border-green-700/60 rounded-md p-2 text-left text-[9px] leading-relaxed text-gray-300 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none shadow-[0_0_12px_rgba(0,255,0,0.25)]">
+                        <p class="text-green-400 font-bold text-[10px] mb-1 border-b border-green-900 pb-1">kali-auditor</p>
+                        <p><span class="text-gray-500">IP:</span> 10.50.10.99 (red-dmz)</p>
+                        <p><span class="text-gray-500">Rol:</span> Máquina del auditor</p>
+                        <p class="mt-1 text-cyan-400">Solo alcanza la DMZ (10.50.10.0/24).</p>
+                        <p class="text-cyan-400">La red corporativa requiere pivoting.</p>
+                        <p class="mt-1"><span class="text-gray-500">Tools:</span> nmap, gobuster, sqlmap, msfconsole, hydra, proxychains</p>
+                    </div>
                 </div>
 
                 <!-- Web / Pivot -->
-                <div id="node-web" class="node flex flex-col items-center w-28 relative left-[-1rem]">
+                <div id="node-web" class="node group cursor-help flex flex-col items-center w-28 relative left-[-1rem]">
                     <div class="compromised-badge">ROOTED</div>
                     <div class="w-14 h-14 rounded-lg bg-gray-900 border-2 border-gray-700 flex items-center justify-center relative">
                         <i data-lucide="globe" class="text-gray-300 w-7 h-7"></i>
@@ -190,13 +200,23 @@
                         <p class="text-blue-400 border-t border-gray-700 mt-1 pt-1">10.50.20.10</p>
                         <p class="text-[9px] text-yellow-500 mt-0.5">Dual-Homed · Pivot</p>
                     </div>
+
+                    <!-- Tooltip -->
+                    <div class="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-60 bg-black/95 border border-green-700/60 rounded-md p-2 text-left text-[9px] leading-relaxed text-gray-300 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none shadow-[0_0_12px_rgba(0,255,0,0.25)]">
+                        <p class="text-green-400 font-bold text-[10px] mb-1 border-b border-green-900 pb-1">empresa-web-publica</p>
+                        <p><span class="text-gray-500">IPs:</span> 10.50.10.10 (DMZ) / 10.50.20.10 (Corp)</p>
+                        <p><span class="text-gray-500">Servicio:</span> Apache 2.4.38 + DVWA (PHP)</p>
+                        <p class="mt-1 text-yellow-400">⚡ Único host dual-homed — punto de pivote</p>
+                        <p class="mt-1"><span class="text-gray-500">Vulns:</span> SQLi, File Upload sin validar, flag_enum.txt expuesto</p>
+                        <p><span class="text-gray-500">Creds DVWA:</span> admin / password</p>
+                    </div>
                 </div>
 
                 <!-- Red Interna (2x2 grid) -->
                 <div class="flex flex-col gap-6 w-44 relative right-2">
                     <div class="flex justify-between">
                         <!-- FTP -->
-                        <div id="node-ftp" class="node flex flex-col items-center w-18">
+                        <div id="node-ftp" class="node group cursor-help flex flex-col items-center w-18">
                             <div class="compromised-badge">ROOTED</div>
                             <div class="w-11 h-11 rounded-lg bg-gray-900 border-2 border-gray-700 flex items-center justify-center">
                                 <i data-lucide="folder-sync" class="text-gray-300 w-5 h-5"></i>
@@ -205,9 +225,19 @@
                                 <p class="font-bold text-[10px] text-white">FTP Legacy</p>
                                 <p class="text-[9px] text-blue-400">10.50.20.30</p>
                             </div>
+
+                            <!-- Tooltip -->
+                            <div class="absolute top-full left-0 mt-2 w-52 bg-black/95 border border-blue-700/60 rounded-md p-2 text-left text-[9px] leading-relaxed text-gray-300 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none shadow-[0_0_12px_rgba(0,150,255,0.25)]">
+                                <p class="text-blue-400 font-bold text-[10px] mb-1 border-b border-blue-900 pb-1">empresa-ftp-legado</p>
+                                <p><span class="text-gray-500">IP:</span> 10.50.20.30 (red-corporativa)</p>
+                                <p><span class="text-gray-500">Servicio:</span> vsftpd 3.0.3</p>
+                                <p class="mt-1 text-red-400">⚠ Credenciales por defecto en texto plano</p>
+                                <p><span class="text-gray-500">Creds:</span> msfadmin / msfadmin</p>
+                                <p class="mt-1"><span class="text-gray-500">Contiene:</span> FLAG.txt, reportes/</p>
+                            </div>
                         </div>
                         <!-- SSH -->
-                        <div id="node-ssh" class="node flex flex-col items-center w-18">
+                        <div id="node-ssh" class="node group cursor-help flex flex-col items-center w-18">
                             <div class="compromised-badge">ROOTED</div>
                             <div class="w-11 h-11 rounded-lg bg-gray-900 border-2 border-gray-700 flex items-center justify-center">
                                 <i data-lucide="key" class="text-gray-300 w-5 h-5"></i>
@@ -216,11 +246,22 @@
                                 <p class="font-bold text-[10px] text-white">SSH Admin</p>
                                 <p class="text-[9px] text-blue-400">10.50.20.40</p>
                             </div>
+
+                            <!-- Tooltip -->
+                            <div class="absolute top-full right-0 mt-2 w-60 bg-black/95 border border-blue-700/60 rounded-md p-2 text-left text-[9px] leading-relaxed text-gray-300 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none shadow-[0_0_12px_rgba(0,150,255,0.25)]">
+                                <p class="text-blue-400 font-bold text-[10px] mb-1 border-b border-blue-900 pb-1">empresa-ssh-admin</p>
+                                <p><span class="text-gray-500">IP:</span> 10.50.20.40 (red-corporativa)</p>
+                                <p><span class="text-gray-500">Servicio:</span> OpenSSH 8.9 (Ubuntu 22.04)</p>
+                                <p class="mt-1 text-red-400">⚠ Passwords débiles:</p>
+                                <p class="text-red-300">admin/admin123 · root/toor · empleado/empleado2024</p>
+                                <p class="mt-1 text-yellow-400">Privesc: sudo NOPASSWD en find, SUID en python3</p>
+                                <p class="text-gray-400">.bash_history filtra creds de DB y SMB</p>
+                            </div>
                         </div>
                     </div>
                     <div class="flex justify-between">
                         <!-- SMB -->
-                        <div id="node-smb" class="node flex flex-col items-center w-18">
+                        <div id="node-smb" class="node group cursor-help flex flex-col items-center w-18">
                             <div class="compromised-badge">ROOTED</div>
                             <div class="w-11 h-11 rounded-lg bg-gray-900 border-2 border-gray-700 flex items-center justify-center">
                                 <i data-lucide="hard-drive" class="text-gray-300 w-5 h-5"></i>
@@ -229,9 +270,20 @@
                                 <p class="font-bold text-[10px] text-white">SMB Files</p>
                                 <p class="text-[9px] text-blue-400">10.50.20.50</p>
                             </div>
+
+                            <!-- Tooltip -->
+                            <div class="absolute bottom-full left-0 mb-2 w-60 bg-black/95 border border-blue-700/60 rounded-md p-2 text-left text-[9px] leading-relaxed text-gray-300 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none shadow-[0_0_12px_rgba(0,150,255,0.25)]">
+                                <p class="text-blue-400 font-bold text-[10px] mb-1 border-b border-blue-900 pb-1">empresa-smb-archivos</p>
+                                <p><span class="text-gray-500">IP:</span> 10.50.20.50 (red-corporativa)</p>
+                                <p><span class="text-gray-500">Servicio:</span> Samba (SMB1/NT1 habilitado)</p>
+                                <p class="mt-1 text-red-400">⚠ "compartido": acceso anónimo (guest)</p>
+                                <p class="text-gray-400">→ expone organigrama e IPs internas</p>
+                                <p class="mt-1 text-yellow-400">"confidencial": empleado / empleado123</p>
+                                <p class="text-gray-400">→ expone nóminas y credenciales de la DB</p>
+                            </div>
                         </div>
                         <!-- DB -->
-                        <div id="node-db" class="node flex flex-col items-center w-18">
+                        <div id="node-db" class="node group cursor-help flex flex-col items-center w-18">
                             <div class="compromised-badge">ROOTED</div>
                             <div class="w-11 h-11 rounded-lg bg-gray-900 border-2 border-gray-700 flex items-center justify-center">
                                 <i data-lucide="database" class="text-gray-300 w-5 h-5"></i>
@@ -239,6 +291,17 @@
                             <div class="mt-1 text-center">
                                 <p class="font-bold text-[10px] text-white">MySQL DB</p>
                                 <p class="text-[9px] text-blue-400">10.50.20.20</p>
+                            </div>
+
+                            <!-- Tooltip -->
+                            <div class="absolute bottom-full right-0 mb-2 w-60 bg-black/95 border border-blue-700/60 rounded-md p-2 text-left text-[9px] leading-relaxed text-gray-300 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 pointer-events-none shadow-[0_0_12px_rgba(0,150,255,0.25)]">
+                                <p class="text-blue-400 font-bold text-[10px] mb-1 border-b border-blue-900 pb-1">empresa-db-interna</p>
+                                <p><span class="text-gray-500">IP:</span> 10.50.20.20 (red-corporativa)</p>
+                                <p><span class="text-gray-500">Servicio:</span> MySQL 5.7</p>
+                                <p class="mt-1"><span class="text-gray-500">DB:</span> cft_valparaiso</p>
+                                <p class="text-gray-400">Tablas: empleados, nominas, logs_acceso, usuarios_sistema</p>
+                                <p class="mt-1 text-red-400">⚠ Creds: root / root_compromised_pass</p>
+                                <p class="text-gray-400">(filtradas vía SSH y SMB)</p>
                             </div>
                         </div>
                     </div>
