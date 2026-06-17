@@ -70,6 +70,34 @@ services:
         ipv4_address: 10.50.20.40
     restart: always
 
+  # API REST Node.js — dual-homed (DMZ + Corporativa)
+  # Accesible desde Kali en 10.50.10.20:3000 y desde localhost:3001
+  # Se conecta al MySQL interno (10.50.20.20) para leer datos de empleados
+  api-node:
+    build:
+      context: api-node/
+      dockerfile: Dockerfile
+    container_name: empresa-api-rest
+    ports:
+      - "3001:3000"
+    environment:
+      - DB_HOST=10.50.20.20
+      - DB_USER=root
+      - DB_PASS=root_compromised_pass
+      - DB_NAME=cft_valparaiso
+      - JWT_SECRET=secret
+    volumes:
+      # flag solo accesible via RCE (command injection)
+      - ./flags/flag_api.txt:/flag_api.txt:ro
+    networks:
+      red-dmz:
+        ipv4_address: 10.50.10.20
+      red-corporativa:
+        ipv4_address: 10.50.20.15
+    depends_on:
+      - base-datos
+    restart: always
+
   # Servidor SMB con recursos compartidos mal configurados
   servidor-smb:
     build:

@@ -106,7 +106,36 @@ INSERT INTO logs_acceso (usuario, ip_origen, fecha, accion, resultado) VALUES
 ('unknown',    '10.50.10.99',  '2026-06-01 03:22:05', 'Conexion no autorizada detectada',           'fallido');
 
 -- -----------------------------------------------------------
--- FLAG DEL EJERCICIO
+-- TABLAS API REST NODE.JS
+-- -----------------------------------------------------------
+
+-- Usuarios de la API (passwords en texto plano — vulnerabilidad intencional)
+CREATE TABLE IF NOT EXISTS api_usuarios (
+    id       INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50)              NOT NULL UNIQUE,
+    password VARCHAR(100)             NOT NULL,
+    role     ENUM('user','admin')     DEFAULT 'user',
+    activo   TINYINT(1)              DEFAULT 1
+);
+
+INSERT INTO api_usuarios (username, password, role, activo) VALUES
+('api_admin', 'password',  'admin', 1),
+('jperez',    'user1pass', 'user',  1),
+('mgarcia',   'letmein',   'user',  1);
+
+-- Pista para la flag de la API (la flag real está en /flag_api.txt dentro del contenedor)
+CREATE TABLE IF NOT EXISTS _flag_api (
+    id    INT PRIMARY KEY DEFAULT 1,
+    pista VARCHAR(300) NOT NULL
+);
+
+INSERT INTO _flag_api VALUES (
+    1,
+    'La flag no está en la base de datos. Busca un endpoint de administración que ejecute comandos del sistema. Necesitarás acceso de administrador. Pista: /api/admin/ping'
+);
+
+-- -----------------------------------------------------------
+-- FLAG DEL EJERCICIO MYSQL
 -- -----------------------------------------------------------
 CREATE TABLE IF NOT EXISTS _flag_ctf (
     id    INT PRIMARY KEY DEFAULT 1,

@@ -1,0 +1,15 @@
+{
+  "name": "empresa-api-rest",
+  "version": "1.0.0",
+  "description": "API REST empresarial — CFT Valparaíso 2026",
+  "type": "module",
+  "main": "src/index.mjs",
+  "scripts": {
+    "start": "node src/index.mjs"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.9.1"
+  }
+}
